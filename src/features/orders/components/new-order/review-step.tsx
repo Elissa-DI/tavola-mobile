@@ -1,13 +1,14 @@
-import { Send, ShoppingBag, Wine } from 'lucide-react-native'
+import { Send, ShoppingBag, Wallet, Wine } from 'lucide-react-native'
 import { ScrollView, View } from 'react-native'
 
 import { EmptyState } from '@/components/common'
 import { Button, Chip, Icon, Input, Text } from '@/components/ui'
+import { useVenueSettings } from '@/features/venue-settings'
 import { formatCents } from '@/lib/format'
 
 import type { DraftLine } from '../../interfaces'
 import { isMixed, totalCents } from '../../lib/dish'
-import { DRINKS_OPTIONS } from '../../lib/status'
+import { DRINKS_OPTIONS, PAY_OPTIONS } from '../../lib/status'
 import { useDraft } from '../../store/draft.store'
 import { ReviewLine } from './review-line'
 
@@ -29,6 +30,7 @@ export function ReviewStep({
 }) {
   const draft = useDraft()
   const { lines } = draft
+  const rule = useVenueSettings().data?.pay_timing
   const blocked = lines.some((l) => l.problem)
 
   if (lines.length === 0) {
@@ -80,6 +82,33 @@ export function ReviewStep({
                   />
                 ))}
               </View>
+            </View>
+          )}
+          {rule === 'any' && (
+            <View className="gap-3">
+              <View className="flex-row items-center gap-2">
+                <Icon as={Wallet} size={18} />
+                <Text variant="heading">When does the guest want to pay?</Text>
+              </View>
+              <View className="flex-row flex-wrap gap-2" accessibilityRole="radiogroup">
+                {PAY_OPTIONS.map((option) => (
+                  <Chip
+                    key={option.label}
+                    label={option.label}
+                    icon={option.icon}
+                    selected={draft.payFirst === option.first}
+                    onPress={() => draft.set({ payFirst: option.first })}
+                  />
+                ))}
+              </View>
+            </View>
+          )}
+          {rule === 'first' && (
+            <View className="flex-row items-center gap-3 rounded-3xl bg-champagne p-4">
+              <Icon as={Wallet} size={18} className="text-champagne-foreground" />
+              <Text className="flex-1 font-medium text-champagne-foreground">
+                The guest pays first. It is prepared once it is paid.
+              </Text>
             </View>
           )}
           {draft.type === 'takeaway' && (

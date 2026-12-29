@@ -9,7 +9,7 @@ import { Button, Text } from '@/components/ui'
 import { formatCents, tableTitle } from '@/lib/format'
 
 import type { TrackedOrder } from '../interfaces'
-import { headline, isFinished } from '../lib/tracking'
+import { footnote, headline } from '../lib/tracking'
 import { useGuestTable } from '../store/guest-table.store'
 import { useMyOrders } from '../store/orders.store'
 import { CallWaiterSheet } from './call-waiter-sheet'
@@ -35,14 +35,13 @@ export function Tracking({
   const insets = useSafeAreaInsets()
   const [calling, setCalling] = useState(false)
   const now = headline(order)
-  const finished = isFinished(order)
 
   // Only the phone that ordered, or sits at a table there, knows a table code.
   const ordered = useMyOrders((s) => s.orders.find((o) => o.token === order.token)?.table.code)
   const seated = useGuestTable((s) => (s.venue?.slug === slug ? s.venue.table?.code : undefined))
   const code = seated ?? ordered
   const about = [order.code, order.table_label && tableTitle(order.table_label), order.guest_name]
-  const fresh = celebrate && now.status === 'received'
+  const fresh = celebrate && now.status === 'received' && !order.awaiting_payment
 
   return (
     <>
@@ -52,7 +51,7 @@ export function Tracking({
             <OrderPlate order={order} status={now.status} />
             {celebrate && <Celebration />}
           </View>
-          <Enter key={now.status} className="mt-7 items-center gap-1.5">
+          <Enter key={now.title} className="mt-7 items-center gap-1.5">
             <View accessibilityLiveRegion="polite" className="items-center gap-1.5">
               <Text variant="hero" className="text-center text-white">
                 {fresh ? `Thank you${order.guest_name ? `, ${order.guest_name}` : ''}` : now.title}
@@ -78,11 +77,7 @@ export function Tracking({
             </Text>
           </View>
           <Text variant="label" tone="muted" className="mt-1 font-sans">
-            {stale
-              ? 'We lost the connection. This page catches up by itself.'
-              : finished
-                ? 'You pay with a member of staff, as usual.'
-                : 'This page updates by itself. Keep it open or come back any time.'}
+            {stale ? 'We lost the connection. This page catches up by itself.' : footnote(order)}
           </Text>
         </View>
       </ScrollView>

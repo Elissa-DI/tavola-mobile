@@ -17,6 +17,7 @@ import { orderCode } from '@/lib/format'
 
 import type { Order } from '../../interfaces'
 import { joinNames, placeOf } from '../../lib/place'
+import { awaitsPayment } from '../../lib/status'
 
 /** The mark lands, and a ring runs out from it: done, walk on. */
 function Seal() {
@@ -58,21 +59,28 @@ export function SentStep({
   const tickets = order.tickets ?? []
   const stations = joinNames(tickets.map((t) => t.station_name))
   const unrouted = tickets.some((t) => !t.station_id)
+  const unpaid = awaitsPayment(order)
   return (
     <View className="mb-8 mt-2 flex-1 justify-between rounded-4xl bg-ink p-6">
       <View className="flex-1 items-center justify-center gap-6">
         <Seal />
         <Enter index={3} className="items-center gap-2">
           <Text variant="hero" className="text-center text-white">
-            Order sent
+            {unpaid ? 'Order saved' : 'Order sent'}
           </Text>
           <Text className="text-center font-semibold text-champagne">
             {placeOf(order)}, {orderCode(order.id)}
           </Text>
           <Text className="max-w-xs text-center text-white/75">
-            {stations !== '' && `${stations} got it. `}
-            {unrouted && 'A manager was asked where to prepare part of it. '}
-            You are told when it is ready.
+            {unpaid ? (
+              'It has to be paid first. The kitchen and bar get it as soon as it is.'
+            ) : (
+              <>
+                {stations !== '' && `${stations} got it. `}
+                {unrouted && 'A manager was asked where to prepare part of it. '}
+                You are told when it is ready.
+              </>
+            )}
           </Text>
         </Enter>
       </View>

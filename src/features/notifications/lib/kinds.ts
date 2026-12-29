@@ -10,6 +10,7 @@ import {
   HandPlatter,
   Martini,
   TriangleAlert,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react-native'
 
@@ -34,6 +35,7 @@ const LOOKS: Record<string, KindLook> = {
   ticket_unstaffed: problem,
   ticket_waiting: problem,
   waiter_call_waiting: problem,
+  payment_due: look(Wallet, 'bg-warning/10', 'text-warning'),
   shift_change: look(CalendarClock, 'bg-primary/10', 'text-primary'),
 }
 const BILLING = look(CreditCard, 'bg-primary/10', 'text-primary')

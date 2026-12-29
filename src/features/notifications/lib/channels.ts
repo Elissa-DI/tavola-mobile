@@ -31,7 +31,7 @@ export const CHANNELS: Record<Channel, ChannelSpec> = {
   call: staff('Table is calling', 'A doorbell', 'max', [0, 350, 200, 350]),
   kitchen: staff('Kitchen order', 'A counter bell', 'max', [0, 150, 100, 150, 100, 150]),
   bar: staff('Bar order', 'Clinking glasses', 'max', [0, 90, 60, 90]),
-  attention: staff('Needs a manager', 'A fast alarm', 'max', [0, 200, 80, 200, 80, 200]),
+  attention: staff('Needs attention', 'A fast alarm', 'max', [0, 200, 80, 200, 80, 200]),
   cancelled: staff('Cancelled', 'Three falling notes', 'high', [0, 500]),
   update: staff('Everything else', 'One soft note', 'default', [0, 80]),
   order: {
@@ -56,6 +56,7 @@ const BY_KIND: Record<string, Channel | null> = {
   ticket_unstaffed: 'attention',
   ticket_waiting: 'attention',
   waiter_call_waiting: 'attention',
+  payment_due: 'attention',
   ticket_preparing: null,
   guest_order: 'order',
 }

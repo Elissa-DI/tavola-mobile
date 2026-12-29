@@ -33,7 +33,7 @@ const ORDER_STATUS: Record<OrderStatus, Look> = {
   cancelled: { label: 'Cancelled', icon: Ban, tone: 'destructive' },
 }
 
-/** Placed on the web to be paid first: the stations get it once it is paid. */
+/** Placed, but the stations get it only once it is paid. */
 export const awaitsPayment = (o: Order) =>
   !!o.pay_first && !o.released_at && o.status !== 'cancelled' && o.status !== 'completed'
 
@@ -53,6 +53,12 @@ export const TICKET_STATUS: Record<TicketStatus, Look> = {
 export const DRINKS_OPTIONS: { value: ServeTiming; label: string; icon: LucideIcon }[] = [
   { value: 'immediate', label: 'As soon as ready', icon: Zap },
   { value: 'with_order', label: 'With the food', icon: UtensilsCrossed },
+]
+
+/** Asked with each order where guests decide when they pay. */
+export const PAY_OPTIONS: { first: boolean; label: string; icon: LucideIcon }[] = [
+  { first: false, label: 'Later', icon: Utensils },
+  { first: true, label: 'Now, then we prepare it', icon: Wallet },
 ]
 
 export const isUndelivered = (t: Ticket) => t.status !== 'served' && t.status !== 'cancelled'

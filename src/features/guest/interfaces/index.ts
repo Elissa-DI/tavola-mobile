@@ -1,3 +1,5 @@
+import type { PayTiming } from '@/features/venue-settings'
+
 /** What the public guest endpoints answer, field for field. */
 export interface MenuVariant {
   id: string
@@ -46,6 +48,8 @@ export interface GuestMenuCategory {
 /** GET /public/venues/:slug/menu */
 export interface GuestMenu {
   venue_name: string
+  /** When guests pay here. */
+  pay_timing?: PayTiming
   categories: GuestMenuCategory[]
 }
 
@@ -116,6 +120,8 @@ export interface TrackedOrder {
   drinks_timing: ServeTiming
   placed_at: string
   parts: TrackedPart[]
+  /** Nothing is prepared until the guest has paid. */
+  awaiting_payment?: boolean
 }
 
 /** A dish in the cart. Prices are only for show: the server works out its own. */

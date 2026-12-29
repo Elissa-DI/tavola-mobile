@@ -90,6 +90,8 @@ export interface CreateOrderPayload {
   guest_name?: string
   notes?: string
   drinks_timing?: ServeTiming
+  /** Counts only where the venue lets guests decide when they pay. */
+  pay_first?: boolean
   /** The same key on a retry returns the first order instead of a second one. */
   client_key?: string
   lines: {

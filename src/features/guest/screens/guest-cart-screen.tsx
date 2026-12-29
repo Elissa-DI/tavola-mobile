@@ -5,6 +5,7 @@ import { View } from 'react-native'
 import { useConfirm } from '@/components/common'
 import { AppHeader, Screen } from '@/components/layout'
 import { Button, Text } from '@/components/ui'
+import type { PayTiming } from '@/features/venue-settings'
 import { formatCents } from '@/lib/format'
 
 import { BottomBar } from '../components/bottom-bar'
@@ -20,6 +21,13 @@ import { findDish } from '../lib/menu'
 import { useCart } from '../store/cart.store'
 import { useGuestTable, type GuestVenue } from '../store/guest-table.store'
 import { useMyOrders } from '../store/orders.store'
+
+/** Said before the guest sends anything. */
+const PAY_NOTE: Record<PayTiming, string> = {
+  first: 'You pay a member of staff first, then we prepare your order.',
+  after: 'You pay at the end.',
+  any: 'You can pay a member of staff whenever you like.',
+}
 
 export function GuestCartScreen() {
   const venue = useGuestTable((s) => s.venue)
@@ -133,6 +141,11 @@ function Cart({ venue }: { venue: GuestVenue }) {
           onPress={() => router.navigate('/menu')}
         />
         {venue.table && <CheckoutForm form={form} askDrinks={lines.length > 1} />}
+        {venue.table && menu.data?.pay_timing && (
+          <Text variant="label" tone="muted" className="mt-3 font-sans">
+            {PAY_NOTE[menu.data.pay_timing]}
+          </Text>
+        )}
       </Screen>
       <BottomBar>
         {!!stopped && venue.table && (

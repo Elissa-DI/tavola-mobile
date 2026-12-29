@@ -29,5 +29,7 @@ export interface OrderDraft {
   guestName: string
   notes: string
   drinks: ServeTiming
+  /** Counts only where the venue lets guests decide when they pay. */
+  payFirst: boolean
   lines: DraftLine[]
 }

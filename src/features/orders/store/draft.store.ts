@@ -18,6 +18,7 @@ const empty: OrderDraft & { sent: { body: string; key: string } | null } = {
   guestName: '',
   notes: '',
   drinks: 'immediate',
+  payFirst: false,
   lines: [],
   sent: null,
 }

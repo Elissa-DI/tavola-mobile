@@ -19,6 +19,7 @@ export const queryKeys = {
     calls: scoped('calls'),
     availability: scoped('waiter-availability'),
   },
+  venueSettings: scoped('venue-settings'),
   shifts: { mine: scoped('shifts', 'mine') },
   guest: {
     menu: (slug: string) => scoped('guest', 'menu', slug),
