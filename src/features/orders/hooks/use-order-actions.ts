@@ -27,6 +27,17 @@ export function useSetServeTiming() {
   })
 }
 
+/** The kitchen and bar start now, although the guest pays later. */
+export function useReleaseOrder() {
+  const invalidate = useInvalidateOrders()
+  return useMutation({
+    mutationFn: orderService.release,
+    onSuccess: () => toast.success('Sent. The guest pays at the end'),
+    onError: (error) => toast.error(getApiErrorMessage(error, 'Could not send the order')),
+    onSettled: invalidate,
+  })
+}
+
 /** Its errors are shown in the sheet that asks for the reason. */
 export function useCancelOrder() {
   const invalidate = useInvalidateOrders()

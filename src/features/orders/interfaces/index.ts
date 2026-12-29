@@ -1,3 +1,5 @@
+import type { BillStatus } from '@/features/bills'
+
 /**
  * Mirrored from the Go backend (internal/domain/order.go). Money is whole minor
  * units (`*_cents`), times are UTC ISO strings.
@@ -77,10 +79,23 @@ export interface Order {
   pay_first?: boolean
   released_at?: string | null
   table_label?: string
+  /** Its bill, once there is one. */
+  bill?: { id: string; number: string; status: BillStatus }
   /** Only on list reads. */
   station_names?: string[]
   /** Only on single reads. */
   tickets?: Ticket[]
+}
+
+export interface Station {
+  id: string
+  name: string
+}
+
+/** GET /me/board: the live tickets of the stations somebody works at. */
+export interface Board {
+  stations: Station[]
+  tickets: Ticket[]
 }
 
 /** Request body for POST /orders. */

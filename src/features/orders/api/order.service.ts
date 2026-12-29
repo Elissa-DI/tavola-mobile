@@ -1,7 +1,14 @@
 import { authorizedAPI } from '@/config/axios.config'
 import { unwrap, type ApiEnvelope } from '@/lib/api-envelope'
 
-import type { CreateOrderPayload, Order, ServeTiming, Ticket, TicketStatus } from '../interfaces'
+import type {
+  Board,
+  CreateOrderPayload,
+  Order,
+  ServeTiming,
+  Ticket,
+  TicketStatus,
+} from '../interfaces'
 
 type TicketList = ApiEnvelope<{ tickets: Ticket[] | null }>
 
@@ -22,6 +29,23 @@ export const orderService = {
 
   async cancel(id: string, reason: string): Promise<Order> {
     const res = await authorizedAPI.post<ApiEnvelope<Order>>(`/orders/${id}/cancel`, { reason })
+    return unwrap(res.data)
+  },
+
+  /** Sends an order that waits for payment to the stations; the guest pays at the end. */
+  async release(id: string): Promise<Order> {
+    return unwrap((await authorizedAPI.post<ApiEnvelope<Order>>(`/orders/${id}/release`)).data)
+  },
+
+  async board(): Promise<Board> {
+    const board = unwrap((await authorizedAPI.get<ApiEnvelope<Board>>('/me/board')).data)
+    return { stations: board.stations ?? [], tickets: board.tickets ?? [] }
+  },
+
+  async setTicketStation(id: string, station_id: string): Promise<Ticket> {
+    const res = await authorizedAPI.patch<ApiEnvelope<Ticket>>(`/tickets/${id}/station`, {
+      station_id,
+    })
     return unwrap(res.data)
   },
 

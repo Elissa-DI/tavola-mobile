@@ -1,0 +1,22 @@
+diff --git a/dist/runtime/native/render-component.js b/dist/runtime/native/render-component.js
+index 88d2ec15de684bae4dc7b124c4ca36ef726395fa..4e8d78c53baeaa753dadcc878cb2fb5d0b8fb775 100644
+--- a/dist/runtime/native/render-component.js
++++ b/dist/runtime/native/render-component.js
+@@ -132,7 +132,16 @@ function stringify(object) {
+         }
+         seen.add(value);
+         const newValue = Array.isArray(value) ? [] : {};
+-        for (const entry of Object.entries(value)) {
++        let entries;
++        try {
++            entries = Object.entries(value);
++        }
++        catch {
++            // Navigation contexts throw when their getters are read outside a navigator.
++            seen.delete(value);
++            return "[Unreadable]";
++        }
++        for (const entry of entries) {
+             newValue[entry[0]] = replace(entry[0], entry[1]);
+         }
+         seen.delete(value);

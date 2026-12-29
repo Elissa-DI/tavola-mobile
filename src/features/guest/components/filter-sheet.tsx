@@ -4,6 +4,8 @@ import { View } from 'react-native'
 
 import { Button, Chip, IconButton, Sheet, Text } from '@/components/ui'
 
+import { softShadow } from '@/lib/shadow'
+
 import type { MenuFilters } from '../lib/menu'
 import type { MenuTag } from '../lib/menu-tags'
 
@@ -69,7 +71,8 @@ export function MenuFilter({
         icon={SlidersHorizontal}
         label={active > 0 ? `Diets and allergens, ${active} chosen` : 'Diets and allergens'}
         onPress={() => setOpen(true)}
-        className={active > 0 ? 'h-14 w-14 border-primary bg-primary' : 'h-14 w-14 shadow-sm'}
+        className={active > 0 ? 'h-14 w-14 border-primary bg-primary' : 'h-14 w-14'}
+        style={active === 0 && softShadow}
         iconClassName={active > 0 ? 'text-primary-foreground' : undefined}
       />
       <Sheet

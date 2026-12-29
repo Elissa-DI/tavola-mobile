@@ -1,0 +1,2 @@
+# A patch only applies with the line endings it was made with.
+patches/* -text

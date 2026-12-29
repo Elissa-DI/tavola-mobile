@@ -5,6 +5,7 @@ import { PressableScale } from '@/components/motion/pressable-scale'
 import { Icon, Text } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { formatClock } from '@/lib/format'
+import { softShadow } from '@/lib/shadow'
 
 import type { NotificationItem } from '../interfaces'
 import { lookOf } from '../lib/kinds'
@@ -29,8 +30,9 @@ export const NotificationRow = memo(function NotificationRow({
       accessibilityLabel={`${fresh ? 'New. ' : ''}${item.title}. ${item.body} ${time}`}
       className={cn(
         'mb-2 flex-row gap-4 rounded-3xl border p-4',
-        fresh ? 'border-border bg-card shadow-sm' : 'border-transparent',
+        fresh ? 'border-border bg-card' : 'border-transparent',
       )}
+      style={fresh && softShadow}
     >
       <View className={cn('h-12 w-12 items-center justify-center rounded-2xl', tile)}>
         <Icon as={icon} size={22} className={glyph} />

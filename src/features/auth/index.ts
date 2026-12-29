@@ -1,3 +1,4 @@
+export { ChangePasswordSheet } from './components/change-password-sheet'
 export { useSignOut } from './hooks/use-sign-out'
 export { resetTo } from './lib/reset-to'
 export { ChangePasswordScreen } from './screens/change-password-screen'

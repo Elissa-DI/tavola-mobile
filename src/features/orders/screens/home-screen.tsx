@@ -9,12 +9,13 @@ import { CallCard, useCallActions, useMyCalls, useRefresh } from '@/features/cal
 import { NotificationBell } from '@/features/notifications'
 import { dayName, useMyShifts, venueTime } from '@/features/shifts'
 import { queryKeys } from '@/lib/query-keys'
-import { useSession } from '@/store/session.store'
+import { useCan, useSession } from '@/store/session.store'
 
 import { DeliveryCard } from '../components/home/delivery-card'
 import { FloorFigures } from '../components/home/floor-figures'
 import { Section } from '../components/home/section'
 import { ShiftCard } from '../components/home/shift-card'
+import { StationSection } from '../components/home/station-section'
 import { useAvailability, useShiftSwitch } from '../hooks/use-availability'
 import { useMyTickets } from '../hooks/use-orders'
 import { useCanServe, useServe } from '../hooks/use-serve'
@@ -40,6 +41,11 @@ export function HomeScreen() {
   const venue = useSession((s) => s.venue)
   // Only people who take orders are sent deliveries and calls.
   const carries = useCanServe()
+
+  const canSeeStations = useCan('stations.view')
+  const canUpdate = useCan('orders.update')
+  // The kitchen and the bar. Managers work from the orders themselves.
+  const prepares = !carries && canSeeStations && canUpdate
 
   const availability = useAvailability()
   const tickets = useMyTickets()
@@ -137,6 +143,7 @@ export function HomeScreen() {
           />
         ))}
 
+      {prepares && <StationSection />}
       {callsFirst ? callSection : deliverySection}
       {callsFirst ? deliverySection : callSection}
 

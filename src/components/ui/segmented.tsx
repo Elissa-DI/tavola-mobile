@@ -2,6 +2,7 @@ import { Pressable, View } from 'react-native'
 
 import { cn } from '@/lib/cn'
 import { haptics } from '@/lib/haptics'
+import { softShadow } from '@/lib/shadow'
 
 import { Text } from './text'
 
@@ -35,8 +36,9 @@ export function Segmented<T extends string>({
             }}
             className={cn(
               'h-11 flex-1 items-center justify-center rounded-xl',
-              selected && 'bg-card shadow-sm',
+              selected && 'bg-card',
             )}
+            style={selected && softShadow}
           >
             <Text
               numberOfLines={1}

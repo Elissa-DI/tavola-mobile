@@ -8,7 +8,7 @@ import { ListRow } from '@/components/common'
 import { AppHeader, Screen } from '@/components/layout'
 import { Enter } from '@/components/motion/enter'
 import { Card, Text } from '@/components/ui'
-import { useSignOut } from '@/features/auth'
+import { ChangePasswordSheet, useSignOut } from '@/features/auth'
 import { useGuestTable } from '@/features/guest'
 import { NotificationBell } from '@/features/notifications'
 import { useApp } from '@/store/app.store'
@@ -27,6 +27,7 @@ export function ProfileScreen() {
   const session = useSession()
   const profile = useAccountProfile()
   const [editing, setEditing] = useState(false)
+  const [changingPassword, setChangingPassword] = useState(false)
 
   // The session is on the phone, so the page is complete before the answer.
   const user = profile.data?.user ?? session.user
@@ -68,7 +69,7 @@ export function ProfileScreen() {
           <ListRow
             icon={KeyRound}
             title="Change password"
-            onPress={() => router.push('/change-password')}
+            onPress={() => setChangingPassword(true)}
           />
         </Card>
       </Enter>
@@ -96,6 +97,7 @@ export function ProfileScreen() {
       </Text>
 
       <EditNameSheet open={editing} onClose={() => setEditing(false)} user={user} />
+      {changingPassword && <ChangePasswordSheet onClose={() => setChangingPassword(false)} />}
     </Screen>
   )
 }

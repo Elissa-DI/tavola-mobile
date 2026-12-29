@@ -21,11 +21,12 @@ One app, two ways in:
 
 - **Waiters** sign in with their Tavola account. They take orders, are told what to
   deliver, answer table calls and see their shifts.
+- **The kitchen and the bar** see what to prepare, and mark it started and done.
 - **Guests** scan the QR code on their table. They read the menu, order, follow their
   food and call a waiter, without an account.
 
-The app talks to the [Tavola backend API](https://github.com/Elissa-DI/tavola). Managers and
-kitchen teams use the [web app](https://github.com/Elissa-DI/tavola-web).
+The app talks to the [Tavola backend API](https://github.com/Elissa-DI/tavola). Setting up
+the venue happens in the [web app](https://github.com/Elissa-DI/tavola-web).
 
 ---
 
@@ -76,7 +77,7 @@ src/
 │   ├── layout/     # Screen, header, tab bar
 │   └── motion/     # Press and entrance animations
 ├── config/         # Environment and the axios instances
-├── features/       # auth, calls, guest, notifications, onboarding,
+├── features/       # auth, bills, calls, guest, notifications, onboarding,
 │                   # orders, profile, shifts, tables
 ├── hooks/ lib/     # Shared hooks and helpers
 ├── store/          # Session, app mode, theme
@@ -117,6 +118,8 @@ and shares only what its `index.ts` exports.
 - **Home**: the shift switch, what to deliver now, and tables that call
 - **New order**: menu, options, notes and table, kept if the app closes
 - **Orders** and **Tables** with live states
+- **To prepare**: the tickets of the kitchen or the bar, one press per step
+- **Bills**: create one and take a payment, for people who may
 - **Shifts**: the coming weeks and past attendance
 - **Notifications**: a bell on every main screen, with its own sound for each kind of news
 
@@ -201,6 +204,8 @@ bun run check      # types and lint, run it before every commit
 bun run format     # Prettier
 ```
 
+`patches/` holds a fix for NativeWind that `bun install` applies by itself.
+
 The rules for folders, styling and components are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
@@ -208,8 +213,7 @@ The rules for folders, styling and components are in [CONTRIBUTING.md](CONTRIBUT
 ## Roadmap
 
 - [ ] Paying from the phone
-- [ ] Taking payments and showing bills in the waiter portal
-- [ ] A station board for kitchen and bar tablets
+- [ ] A station board laid out for tablets
 - [ ] Kinyarwanda and French
 
 ---

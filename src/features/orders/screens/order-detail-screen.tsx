@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router'
-import { Ban, NotebookPen, Plus, Wallet } from 'lucide-react-native'
+import { Ban, NotebookPen, Plus } from 'lucide-react-native'
 import { useMemo, useState } from 'react'
 import { View } from 'react-native'
 
@@ -13,11 +13,12 @@ import { queryKeys } from '@/lib/query-keys'
 import { useCan } from '@/store/session.store'
 
 import { CancelSheet } from '../components/detail/cancel-sheet'
+import { NextStep } from '../components/detail/next-step'
 import { OrderTimeline } from '../components/detail/order-timeline'
 import { TicketCard } from '../components/detail/ticket-card'
 import { useOrder } from '../hooks/use-orders'
 import { isToday, placeOf } from '../lib/place'
-import { awaitsPayment, orderLook } from '../lib/status'
+import { orderLook } from '../lib/status'
 
 const TYPE = { dine_in: 'Dine-in', takeaway: 'Takeaway', remote: 'Coming later' } as const
 
@@ -93,15 +94,7 @@ export function OrderDetailScreen() {
         <OrderTimeline order={order} />
       </Enter>
 
-      {awaitsPayment(order) && (
-        <View className="mt-4 flex-row items-start gap-3 rounded-3xl bg-champagne p-4">
-          <Icon as={Wallet} size={18} className="mt-0.5 text-champagne-foreground" />
-          <Text className="flex-1 font-medium text-champagne-foreground">
-            Waiting for payment. The kitchen and bar get it as soon as a cashier or manager has
-            taken it.
-          </Text>
-        </View>
-      )}
+      <NextStep order={order} />
       {order.notes ? (
         <View className="mt-4 flex-row items-start gap-3 rounded-3xl bg-champagne p-4">
           <Icon as={NotebookPen} size={18} className="mt-0.5 text-champagne-foreground" />

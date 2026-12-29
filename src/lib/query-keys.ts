@@ -15,10 +15,12 @@ export const queryKeys = {
     all: scoped('orders'),
     list: (filters?: Filters) => scoped('orders', 'list', filters),
     detail: (id: string) => scoped('orders', 'detail', id),
+    board: scoped('orders', 'board'),
     myTickets: scoped('tickets', 'mine'),
     calls: scoped('calls'),
     availability: scoped('waiter-availability'),
   },
+  bills: { detail: (id: string) => scoped('bills', id) },
   venueSettings: scoped('venue-settings'),
   shifts: { mine: scoped('shifts', 'mine') },
   guest: {

@@ -1,15 +1,18 @@
-import { Check, Hourglass, UserRoundCheck, Zap } from 'lucide-react-native'
+import { Ban, Check, Hourglass, UserRoundCheck, Zap } from 'lucide-react-native'
 import { View } from 'react-native'
 
-import { Badge, Button, Icon, Text } from '@/components/ui'
+import { Badge, Button, Chip, Icon, Text } from '@/components/ui'
 import { formatClock } from '@/lib/format'
 import { useCan } from '@/store/session.store'
 
 import { useSetServeTiming } from '../../hooks/use-order-actions'
+import { usePrepare } from '../../hooks/use-prepare'
 import { useCanServe, useServe } from '../../hooks/use-serve'
+import { useBoard, useCanPrepare } from '../../hooks/use-station-work'
 import type { Order, Ticket } from '../../interfaces'
-import { isHeld, isUndelivered, TICKET_STATUS } from '../../lib/status'
+import { awaitsPayment, isHeld, isUndelivered, TICKET_STATUS } from '../../lib/status'
 import { ItemLine } from '../item-line'
+import { PrepareButton } from '../prepare-button'
 
 /** Where this part is now, in one sentence. */
 function newsOf(ticket: Ticket): string {
@@ -39,6 +42,11 @@ export function TicketCard({ ticket, order }: { ticket: Ticket; order: Order }) 
   const canServe = useCanServe()
   const serve = useServe()
   const setTiming = useSetServeTiming()
+  const prepare = usePrepare()
+  const canPrepare = useCanPrepare()(ticket)
+  const canCancel = useCan('orders.cancel')
+  const manages = useCan('stations.manage')
+  const stations = useBoard().data?.stations ?? []
 
   const look = TICKET_STATUS[ticket.status]
   const mixed = (order.tickets ?? []).length > 1
@@ -50,6 +58,9 @@ export function TicketCard({ ticket, order }: { ticket: Ticket; order: Order }) 
     ticket.station_kind === 'bar' &&
     isUndelivered(ticket) &&
     !ticket.assigned_waiter_id
+  // Without a station nobody sees it: a manager picks one.
+  const canRoute = manages && !ticket.station_id && isUndelivered(ticket)
+  const paidOrLater = !awaitsPayment(order)
   const waits = ticket.serve_timing === 'with_order'
 
   return (
@@ -83,6 +94,21 @@ export function TicketCard({ ticket, order }: { ticket: Ticket; order: Order }) 
         </Text>
       </View>
 
+      {canRoute && (
+        <View className="gap-2">
+          <Text variant="label">Who prepares this?</Text>
+          <View className="flex-row flex-wrap gap-2">
+            {stations.map((station) => (
+              <Chip
+                key={station.id}
+                label={station.name}
+                onPress={() => prepare.sendTo(ticket, station)}
+              />
+            ))}
+          </View>
+        </View>
+      )}
+      {canPrepare && canUpdate && paidOrLater && !canRoute && <PrepareButton ticket={ticket} />}
       {canTime && (
         <Button
           size="md"
@@ -101,6 +127,16 @@ export function TicketCard({ ticket, order }: { ticket: Ticket; order: Order }) 
           icon={Check}
           loading={serve.isPending}
           onPress={() => serve.mutate([ticket])}
+        />
+      )}
+      {canCancel && mixed && isUndelivered(ticket) && order.status !== 'completed' && (
+        <Button
+          size="sm"
+          variant="ghost"
+          label="Cancel this part"
+          icon={Ban}
+          disabled={prepare.pendingId === ticket.id}
+          onPress={() => void prepare.cancel(ticket)}
         />
       )}
     </View>
