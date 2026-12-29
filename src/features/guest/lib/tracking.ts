@@ -1,0 +1,74 @@
+import type { LucideIcon } from 'lucide-react-native'
+import {
+  Ban,
+  ChefHat,
+  CircleCheck,
+  ConciergeBell,
+  Footprints,
+  ReceiptText,
+} from 'lucide-react-native'
+
+import type { TrackedOrder, TrackedStatus } from '../interfaces'
+
+export const TRACK_META: Record<TrackedStatus, { label: string; icon: LucideIcon }> = {
+  received: { label: 'Received', icon: ReceiptText },
+  preparing: { label: 'Being prepared', icon: ChefHat },
+  ready: { label: 'Ready', icon: ConciergeBell },
+  on_the_way: { label: 'On its way', icon: Footprints },
+  served: { label: 'Served', icon: CircleCheck },
+  cancelled: { label: 'Cancelled', icon: Ban },
+}
+
+/** The way every part of an order goes. */
+export const TRACK_STEPS: TrackedStatus[] = [
+  'received',
+  'preparing',
+  'ready',
+  'on_the_way',
+  'served',
+]
+
+/** 0 to 1. A new order already shows a little, so the ring never looks broken. */
+export const progressOf = (status: TrackedStatus) =>
+  status === 'cancelled' ? 0 : (TRACK_STEPS.indexOf(status) + 0.35) / (TRACK_STEPS.length - 0.65)
+
+export const isFinished = (order: TrackedOrder) =>
+  order.status === 'cancelled' ||
+  order.status === 'completed' ||
+  order.parts.every((p) => p.status === 'served' || p.status === 'cancelled')
+
+export interface Headline {
+  status: TrackedStatus
+  title: string
+  text: string
+}
+
+/** The one sentence a guest wants: what is happening right now. */
+export function headline(order: TrackedOrder): Headline {
+  const live = order.parts.filter((p) => p.status !== 'cancelled')
+  const some = (status: TrackedStatus) => live.some((p) => p.status === status)
+  if (order.status === 'cancelled' || live.length === 0) {
+    return {
+      status: 'cancelled',
+      title: 'This order was cancelled',
+      text: 'If you did not expect this, please ask a member of staff.',
+    }
+  }
+  if (live.every((p) => p.status === 'served'))
+    return { status: 'served', title: 'Enjoy', text: 'Everything has been brought to you.' }
+  if (some('on_the_way'))
+    return {
+      status: 'on_the_way',
+      title: 'On its way to you',
+      text: 'A waiter is bringing it now.',
+    }
+  if (live.every((p) => p.status === 'ready' || p.status === 'served'))
+    return {
+      status: 'ready',
+      title: 'Your order is ready',
+      text: 'A waiter will bring it in a moment.',
+    }
+  if (some('preparing') || some('ready') || some('served'))
+    return { status: 'preparing', title: 'Being prepared', text: 'We are working on your order.' }
+  return { status: 'received', title: 'We have your order', text: 'It will be started shortly.' }
+}

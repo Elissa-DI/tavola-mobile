@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The same brand tokens as the web app: Emerald Ink and Champagne. */
+@layer base {
+  :root {
+    --background: 40 30% 98%;
+    --foreground: 164 30% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 164 30% 10%;
+    --primary: 164 86% 16%;
+    --primary-foreground: 38 77% 95%;
+    --secondary: 40 40% 95%;
+    --secondary-foreground: 164 40% 14%;
+    --muted: 40 20% 94%;
+    --muted-foreground: 164 8% 40%;
+    --accent: 38 77% 90%;
+    --accent-foreground: 164 60% 14%;
+    --champagne: 38 77% 88%;
+    --champagne-foreground: 164 60% 14%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 152 60% 32%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 90% 40%;
+    --warning-foreground: 0 0% 100%;
+    --info: 205 75% 38%;
+    --info-foreground: 0 0% 100%;
+    --border: 40 18% 88%;
+    --input: 40 18% 86%;
+    --ring: 164 86% 20%;
+    --ink: 164 86% 16%;
+  }
+
+  .dark:root {
+    --background: 164 30% 6%;
+    --foreground: 40 30% 92%;
+    --card: 164 28% 9%;
+    --card-foreground: 40 30% 92%;
+    --primary: 160 55% 42%;
+    --primary-foreground: 164 40% 8%;
+    --secondary: 164 20% 16%;
+    --secondary-foreground: 40 30% 90%;
+    --muted: 164 18% 15%;
+    --muted-foreground: 40 15% 65%;
+    --accent: 164 25% 18%;
+    --accent-foreground: 40 40% 90%;
+    --champagne: 38 60% 75%;
+    --champagne-foreground: 164 40% 10%;
+    --destructive: 0 70% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 50% 50%;
+    --success-foreground: 164 40% 8%;
+    --warning: 36 85% 58%;
+    --warning-foreground: 164 40% 8%;
+    --info: 205 75% 62%;
+    --info-foreground: 164 40% 8%;
+    --border: 164 20% 18%;
+    --input: 164 20% 22%;
+    --ring: 160 55% 45%;
+    --ink: 164 86% 12%;
+  }
+}
